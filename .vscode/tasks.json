@@ -1,0 +1,202 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Zig Build",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$env:STS2S_PANIC_VISIBLE=\"1\"; chcp.com 437 > $null; zig build run -freference-trace=9; $code=$LASTEXITCODE; if ($code -ne 0) { Write-Host \"\"; Read-Host \"Run failed. Press Enter to close\"; }; exit $code"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        {
+          "owner": "external",
+          "source": "zig-build",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": [
+            {
+              "regexp": "^(.+\\.zig):(\\d+):(\\d+):\\s+(error|warning|note):\\s+(.*)$",
+              "file": 1,
+              "line": 2,
+              "column": 3,
+              "severity": 4,
+              "message": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Zig Test main",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "chcp.com 437 > $null; zig test src/game_test.zig -freference-trace=9"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "zig",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": [
+            {
+              "regexp": "^(.+\\.zig):(\\d+):(\\d+):\\s+(error|warning|note):\\s+(.*)$",
+              "file": 1,
+              "line": 2,
+              "column": 3,
+              "severity": 4,
+              "message": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Zig Build (Trace refs)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$env:STS2S_PANIC_VISIBLE=\"1\"; chcp.com 437 > $null; zig build run -freference-trace=9; $code=$LASTEXITCODE; if ($code -ne 0) { Write-Host \"\"; Read-Host \"Run failed. Press Enter to close\"; }; exit $code"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "external",
+          "source": "zig-build",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": [
+            {
+              "regexp": "^(.+\\.zig):(\\d+):(\\d+):\\s+(error|warning|note):\\s+(.*)$",
+              "file": 1,
+              "line": 2,
+              "column": 3,
+              "severity": 4,
+              "message": 5
+            }
+          ]
+        },
+        {
+          "owner": "external",
+          "source": "zig-ref-trace",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": [
+            {
+              "regexp": "^\\s+([^:]+):\\s+(src[\\\\/].+\\.zig):(\\d+):(\\d+)$",
+              "file": 2,
+              "line": 3,
+              "column": 4,
+              "severity": "info",
+              "message": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Zig Build (Panic visible)",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$env:STS2S_PANIC_VISIBLE=\"1\"; chcp.com 437 > $null; zig build run -freference-trace=9; $code=$LASTEXITCODE; if ($code -ne 0) { Write-Host \"\"; Read-Host \"Run failed. Press Enter to close\"; }; exit $code"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "echo": false,
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "external",
+          "source": "zig-build",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": [
+            {
+              "regexp": "^(.+\\.zig):(\\d+):(\\d+):\\s+(error|warning|note):\\s+(.*)$",
+              "file": 1,
+              "line": 2,
+              "column": 3,
+              "severity": 4,
+              "message": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

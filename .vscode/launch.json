@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Zig executable",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/zig-out/bin/sts2s",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "STS2S_PANIC_VISIBLE": "1"
+      },
+      "preLaunchTask": "Zig Build",
+      "stopOnEntry": false,
+      "terminal": "integrated"
+    }
+  ]
+}
